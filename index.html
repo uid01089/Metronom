@@ -2,7 +2,10 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>Metronom</title>
   </head>
   <body>
@@ -54,6 +57,10 @@
             <span id="toggleIcon" aria-hidden="true">▶</span>
             <span id="toggleLabel">Start</span>
           </button>
+          <div class="lamp-wrap" aria-hidden="true">
+            <div id="flashLamp" class="lamp"></div>
+            <span class="lamp-label">Blitz</span>
+          </div>
           <div class="status" id="statusText">Bereit</div>
         </div>
       </section>
@@ -71,13 +78,13 @@
 
       <section class="panel hint">
         <p>
-          <strong>Hinweis:</strong> "Akzent" ist ein höherer Ton. Der Blitz
-          leuchtet im Anzeigefeld auf.
+          <strong>Hinweis:</strong> "Akzent" ist ein höherer Ton. Bei
+          aktiviertem Blitz leuchtet die runde Anzeige neben der
+          Start-/Stop-Taste auf.
         </p>
       </section>
     </div>
 
-    <div id="flashOverlay" class="flash-overlay" aria-hidden="true"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -85,7 +85,7 @@ interface UiElements {
   toggleLabel: HTMLSpanElement;
   statusText: HTMLDivElement;
   beatGrid: HTMLDivElement;
-  flashOverlay: HTMLDivElement;
+  flashLamp: HTMLDivElement;
 }
 
 let ui: UiElements | null = null;
@@ -122,7 +122,7 @@ function getUi(): UiElements {
     toggleLabel: getRequiredElement<HTMLSpanElement>("toggleLabel"),
     statusText: getRequiredElement<HTMLDivElement>("statusText"),
     beatGrid: getRequiredElement<HTMLDivElement>("beatGrid"),
-    flashOverlay: getRequiredElement<HTMLDivElement>("flashOverlay"),
+    flashLamp: getRequiredElement<HTMLDivElement>("flashLamp"),
   };
   return ui;
 }
@@ -186,12 +186,30 @@ function defaultFourFourBeats(): BeatConfig[] {
 }
 
 /**
+ * Resolves the AudioContext constructor, falling back to the WebKit-prefixed
+ * variant required by older iOS Safari versions.
+ * @returns The AudioContext constructor to use.
+ * @throws Error when the browser offers no AudioContext implementation.
+ */
+function getAudioContextCtor(): typeof AudioContext {
+  const legacyWindow = window as Window & {
+    webkitAudioContext?: typeof AudioContext;
+  };
+  const ctor = window.AudioContext ?? legacyWindow.webkitAudioContext;
+  if (ctor === undefined) {
+    throw new Error("Web Audio API wird von diesem Browser nicht unterstützt.");
+  }
+  return ctor;
+}
+
+/**
  * Ensures the Web Audio context exists and is running.
  * @returns A promise that resolves when audio is ready to use.
  */
 async function ensureAudio(): Promise<AudioContext> {
   if (audioCtx === null) {
-    audioCtx = new AudioContext();
+    const Ctor = getAudioContextCtor();
+    audioCtx = new Ctor();
   }
   if (audioCtx.state === "suspended") {
     await audioCtx.resume();
@@ -260,16 +278,16 @@ function secondsPerBeat(): number {
 }
 
 /**
- * Triggers the visual flash overlay for a short duration.
+ * Triggers the round flash indicator for a short duration.
  * @returns Nothing.
  */
 function triggerFlash(): void {
-  getUi().flashOverlay.classList.add("on");
+  getUi().flashLamp.classList.add("on");
   if (flashTimeoutId !== null) {
     window.clearTimeout(flashTimeoutId);
   }
   flashTimeoutId = window.setTimeout(() => {
-    getUi().flashOverlay.classList.remove("on");
+    getUi().flashLamp.classList.remove("on");
     flashTimeoutId = null;
   }, 100);
 }
@@ -304,7 +322,7 @@ function clearCurrentBeat(): void {
   cards.forEach((card) => {
     card.classList.remove("active", "flash-active");
   });
-  getUi().flashOverlay.classList.remove("on");
+  getUi().flashLamp.classList.remove("on");
   if (flashTimeoutId !== null) {
     window.clearTimeout(flashTimeoutId);
     flashTimeoutId = null;
@@ -589,7 +607,10 @@ function toggle(): void {
     stop();
     return;
   }
-  void start();
+  start().catch((error: unknown) => {
+    console.error("Audio konnte nicht gestartet werden:", error);
+    getUi().statusText.textContent = "Audio nicht verfügbar";
+  });
 }
 
 /**

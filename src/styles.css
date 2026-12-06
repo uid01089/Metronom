@@ -28,13 +28,18 @@ body {
   );
   color: var(--text);
   min-height: 100vh;
+  min-height: 100dvh;
   line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .app {
   max-width: 860px;
   margin: 0 auto;
   padding: 32px 20px 60px;
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-bottom: max(60px, env(safe-area-inset-bottom));
 }
 
 header {
@@ -246,7 +251,6 @@ button:focus {
 }
 .field select {
   padding: 8px 10px;
-  font-size: 0.92rem;
 }
 
 .toggle-row {
@@ -316,24 +320,45 @@ button:focus {
   margin: 0;
 }
 
-.flash-overlay {
-  position: fixed;
-  inset: 0;
-  background: var(--flash);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.06s ease-out;
-  z-index: 100;
-  mix-blend-mode: screen;
+.lamp-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
 }
-.flash-overlay.on {
-  opacity: 0.55;
-  transition: opacity 0s;
+.lamp {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3d4756, #262e3a 70%);
+  border: 1px solid #3a4657;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+  transition:
+    background 0.15s ease-out,
+    box-shadow 0.15s ease-out,
+    border-color 0.15s ease-out;
+}
+.lamp.on {
+  background: radial-gradient(circle at 35% 30%, #fffbe0, var(--flash) 60%);
+  border-color: #f4e97a;
+  box-shadow:
+    0 0 10px 3px rgba(255, 247, 168, 0.85),
+    0 0 28px 10px rgba(255, 247, 168, 0.35);
+  transition-duration: 0s;
+}
+.lamp-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 @media (max-width: 600px) {
   .app {
-    padding: 20px 14px 40px;
+    padding-top: 20px;
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+    padding-bottom: max(40px, env(safe-area-inset-bottom));
   }
   h1 {
     font-size: 1.6rem;
@@ -344,6 +369,9 @@ button:focus {
   }
   .bpm-value {
     justify-content: flex-start;
+  }
+  .transport {
+    flex-wrap: wrap;
   }
   .beat-grid {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
