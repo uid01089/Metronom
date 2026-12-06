@@ -736,6 +736,21 @@ function bindEvents(): void {
 }
 
 /**
+ * Registers the service worker for offline support in production builds.
+ * @returns Nothing.
+ */
+function registerServiceWorker(): void {
+  if (!("serviceWorker" in navigator) || !import.meta.env.PROD) {
+    return;
+  }
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((error: unknown) => {
+      console.error("Service Worker konnte nicht registriert werden:", error);
+    });
+  });
+}
+
+/**
  * Initializes application state and renders the UI.
  * @returns Nothing.
  */
@@ -748,6 +763,7 @@ function init(): void {
   syncTransportUi();
   renderBeatGrid();
   bindEvents();
+  registerServiceWorker();
 }
 
 /**
