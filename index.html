@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metronom</title>
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Metronom</h1>
+        <p class="subtitle">Takt, Tempo und Schläge individuell einstellen</p>
+      </header>
+
+      <section class="panel controls">
+        <div class="control">
+          <label for="bpm">Tempo</label>
+          <div class="bpm-row">
+            <input id="bpm" type="range" min="30" max="240" value="120" />
+            <div class="bpm-value">
+              <input
+                id="bpmNumber"
+                type="number"
+                min="30"
+                max="240"
+                value="120"
+              />
+              <span class="unit">BPM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control">
+            <label for="timeSignature">Taktart</label>
+            <select id="timeSignature">
+              <option value="2/4">2/4</option>
+              <option value="3/4">3/4</option>
+              <option value="4/4" selected>4/4</option>
+              <option value="5/4">5/4</option>
+              <option value="6/8">6/8</option>
+              <option value="7/8">7/8</option>
+              <option value="12/8">12/8</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="beatsPerBar">Schläge pro Takt</label>
+            <input id="beatsPerBar" type="number" min="1" max="12" value="4" />
+          </div>
+        </div>
+
+        <div class="transport">
+          <button id="toggleBtn" class="btn-primary" type="button">
+            <span id="toggleIcon" aria-hidden="true">▶</span>
+            <span id="toggleLabel">Start</span>
+          </button>
+          <div class="status" id="statusText">Bereit</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Schläge</h2>
+          <p>
+            Lege für jeden Schlag fest, ob ein Ton, ein Blitz oder beides
+            ausgelöst wird.
+          </p>
+        </div>
+        <div id="beatGrid" class="beat-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="panel hint">
+        <p>
+          <strong>Hinweis:</strong> "Akzent" ist ein höherer Ton. Der Blitz
+          leuchtet im Anzeigefeld auf.
+        </p>
+      </section>
+    </div>
+
+    <div id="flashOverlay" class="flash-overlay" aria-hidden="true"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

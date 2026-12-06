@@ -1,0 +1,22 @@
+{
+  "name": "Metronom Node.js",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspaces/Metronom",
+  "remoteUser": "node",
+  "mounts": ["source=${localEnv:HOME}/.ssh,target=/home/node/.ssh,type=bind,readonly"],
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "vite-dev-server"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["esbenp.prettier-vscode", "ms-vscode.vscode-typescript-next"]
+    }
+  },
+  "postCreateCommand": "npm install"
+}
